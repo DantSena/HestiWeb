@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Hesti Desvita Ningrum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #D2B48C;
+            color: #000000;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(210, 180, 140, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #000000;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links li a:hover {
+            color: #8B4513;
+            transform: translateY(-2px);
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #8B4513;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+        }
+
+        .section {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Home Section */
+        .home-content {
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .home-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #8B4513, #A0522D);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from { filter: drop-shadow(0 0 5px rgba(139, 69, 19, 0.3)); }
+            to { filter: drop-shadow(0 0 20px rgba(139, 69, 19, 0.6)); }
+        }
+
+        .home-content h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            animation: slideInLeft 1s ease-out 0.3s both;
+        }
+
+        .home-content h3 {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: #8B4513;
+            animation: slideInRight 1s ease-out 0.6s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .about-image img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #8B4513;
+        
+            transition: transform 0.3s ease;
+        }
+
+        .about-image img:hover {
+            transform: scale(1.1);
+            animation-play-state: paused;
+        }
+
+        @keyframes profileRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #8B4513;
+            animation: bounceIn 1s ease-out;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        /* Portfolio Section */
+        .portfolio-content {
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .portfolio-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #8B4513;
+            animation: bounceIn 1s ease-out;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .portfolio-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+.portfolio-item h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: #8B4513;
+    font-weight: 600;
+}
+
+.portfolio-item img {
+    width: 100%;
+    max-width: 250px;
+    height: 
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 15px 0;
+    border: 2px solid #8B4513;
+    transition: transform 0.3s ease;
+}
+
+.portfolio-item img:hover {
+    transform: scale(1.05);
+}
+
+.portfolio-item p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 5px 0;
+    color: #654321;
+}
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        /* Pine Cone Elements */
+        .pine-cone {
+            position: fixed;
+            font-size: 1.5rem;
+            color: #8B4513;
+            opacity: 0.3;
+            z-index: -1;
+            animation: pineConeFloat 8s ease-in-out infinite;
+        }
+
+        .pine-cone:nth-child(1) {
+            top: 15%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .pine-cone:nth-child(2) {
+            top: 45%;
+            right: 8%;
+            animation-delay: 2s;
+        }
+
+        .pine-cone:nth-child(3) {
+            top: 75%;
+            left: 15%;
+            animation-delay: 4s;
+        }
+
+        .pine-cone:nth-child(4) {
+            top: 35%;
+            left: 50%;
+            animation-delay: 1s;
+        }
+
+        .pine-cone:nth-child(5) {
+            top: 65%;
+            right: 25%;
+            animation-delay: 3s;
+        }
+
+        .pine-cone:nth-child(6) {
+            top: 85%;
+            right: 45%;
+            animation-delay: 5s;
+        }
+
+        @keyframes pineConeFloat {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg) scale(1);
+                opacity: 0.2;
+            }
+            25% { 
+                transform: translateY(-30px) rotate(90deg) scale(1.1);
+                opacity: 0.4;
+            }
+            50% { 
+                transform: translateY(-10px) rotate(180deg) scale(0.9);
+                opacity: 0.3;
+            }
+            75% { 
+                transform: translateY(-20px) rotate(270deg) scale(1.05);
+                opacity: 0.35;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(120deg); }
+            66% { transform: translateY(10px) rotate(240deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .home-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .about-image img {
+                width: 250px;
+                height: 250px;
+            }
+
+            .section {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* Scroll Animation */
+        .hidden {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .drive-button {
+    display: inline-block;
+    background: linear-gradient(45deg, #ff6b6b, #feca57);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+    </style>
+</head>
+<body>
+    <!-- Pine Cone Elements -->
+    <div class="pine-cone">🌲</div>
+    <div class="pine-cone">🍂</div>
+    <div class="pine-cone">🌰</div>
+    <div class="pine-cone">🌲</div>
+    <div class="pine-cone">🍂</div>
+    <div class="pine-cone">🌰</div>
+
+    <!-- Floating Elements -->
+    <div class="floating-element">🎨</div>
+    <div class="floating-element">💻</div>
+    <div class="floating-element">✨</div>
+
+    <header>
+        <nav>
+            <img src="log.jfif" alt="Logo" class="logo">
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Tentang Saya</a></li>
+                <li><a href="#portfolio">Lihat Karya Saya</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <div class="container">
+                <div class="home-content">
+                    <h1>Hesti Desvita Ningrum</h1>
+                    <h2>Kelas XI-4</h2>
+                    <h3>Ekstrakulikuler Informatic SMASA Community</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section hidden">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-image">
+                        <img src="heshes.jfif" alt="Foto Hesti Desvita Ningrum">
+                    </div>
+                    <div class="about-text">
+                        <h2>Tentang Saya</h2>
+                        <p>Halo semua perkenalkan saya Hesti Desvita ningrum , bisa di panggil Hesti dari kelas 11-4, saya lahir di Nganjuk 3 Desember 2008, rumahku berada di desa Sombron kec.loceret kab.nganjuk, hobiku adalah nonton drakor dan mendengarkan musik, makanan favorit ku dimsum mentaiii dan minuman favorit ku kopi dan matcha, meskipun banyak orang bilang matcha rasa rumput tapi aku tetep menyukainya, 3 hal tentang saya yaitu 1. Saya orangnya pemalu, 2. Suka benda dan barang apapun yang berwarna Pink 3. Hobi makan.
+Selain hobi makan Saya juga punya hobi menulis, sejak smp Saya terbiasa menulis cerpen, puisi, teks berita, artikel dll, saya sangat suka dengan kegiatan tersebut, sehingga kita dapat melatih daya pikir dan konsentrasi. 
+Untuk itu saya berminat di extrakulikuler informatic smasa comunnity untuk mengambil divisi jurnalistik.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="section hidden">
+            <div class="container">
+                <div class="portfolio-content">
+                    <h2>Lihat Karya Saya</h2>
+                    <div class="portfolio-grid">
+                        <div class="portfolio-item">
+                            <h3>Artikel</h3>
+                            <p>Oleh Hesti</p>
+                            <p>12 Agustus 2025</p>
+                            <a href="https://drive.google.com/file/d/1dHWMeumTWnYpqHzyGtaCmeKpY3_lkaTO/view?usp=sharing" 
+                           class="drive-button" target="_blank" rel="noopener noreferrer">
+                            Lihat
+                        </a>
+                        </div>
+                        <div class="portfolio-item">
+                            <h3>Video Kelompok 1</h3>
+                            <a href="https://drive.google.com/drive/folders/1UrmADPnBl_7-5tkPbxECLCkxsxcQs70O?usp=sharing" 
+                           class="drive-button" target="_blank" rel="noopener noreferrer">
+                            Lihat
+                        </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // Header background change on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(210, 180, 140, 0.98)';
+            } else {
+                header.style.background = 'rgba(210, 180, 140, 0.95)';
+            }
+        });
+
+        // Scroll animation for sections
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.hidden').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add hover effects to portfolio items
+        document.querySelectorAll('.portfolio-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.05)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Add typing effect to the main title
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Initialize typing effect when page loads
+        window.addEventListener('load', () => {
+            const title = document.querySelector('.home-content h1');
+            const originalText = title.textContent;
+            typeWriter(title, originalText, 150);
+        });
+
+        // Add pine cone interaction effect
+        document.querySelectorAll('.pine-cone').forEach(cone => {
+            cone.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.5) rotate(360deg)';
+                this.style.opacity = '0.8';
+                this.style.transition = 'all 0.3s ease';
+            });
+            
+            cone.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0deg)';
+                this.style.opacity = '0.3';
+                this.style.transition = 'all 0.3s ease';
+            });
+        });
+
+        // Add particle effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.left = e.clientX + 'px';
+            particle.style.top = e.clientY + 'px';
+            particle.style.width = '4px';
+            particle.style.height = '4px';
+            particle.style.background = '#8B4513';
+            particle.style.borderRadius = '50%';
+            particle.style.pointerEvents = 'none';
+            particle.style.opacity = '0.7';
+            particle.style.zIndex = '9999';
+            
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.style.transition = 'all 1s ease-out';
+                particle.style.transform = 'translate(' + (Math.random() - 0.5) * 100 + 'px, ' + (Math.random() - 0.5) * 100 + 'px)';
+                particle.style.opacity = '0';
+                
+                setTimeout(() => {
+                    document.body.removeChild(particle);
+                }, 1000);
+            }, 10);
+        });
+    </script>
+</body>
+</html>
